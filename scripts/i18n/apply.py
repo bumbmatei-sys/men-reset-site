@@ -3,10 +3,31 @@ Adds hreflang alternates, lang attr, og:locale, JSON-LD inLanguage, localized li
 Strings missing from a dictionary stay English. Run after `astro build` (npm run build does this)."""
 import sys, os, json, re
 from bs4 import NavigableString, BeautifulSoup
+from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 
 SITE = 'https://calltoreset.site'
+with open(os.path.join(ROOT, 'src', 'data', 'hidden-teachings.json'), encoding='utf-8') as fh:
+    HIDDEN_TEACHINGS = set(json.load(fh))
+
+def remove_hidden_teaching_links(s):
+    # Keep the surrounding prose, but don't leave old links to hidden routes.
+    for anchor in s.find_all('a', href=True):
+        href = anchor['href']
+        if not isinstance(href, str) or '/teachings/' not in href:
+            continue
+        target = urlsplit(href)
+        if target.netloc and target.hostname not in ('calltoreset.site', 'www.calltoreset.site'):
+            continue
+        parts = target.path.strip('/').split('/')
+        if parts[0] in LOCALES:
+            parts = parts[1:]
+        if len(parts) == 3 and parts[-1] == 'index.html':
+            parts.pop()
+        if len(parts) == 2 and parts[0] == 'teachings' and parts[1].removesuffix('.html') in HIDDEN_TEACHINGS:
+            anchor.unwrap()
+
 
 def loc_url(path, loc):
     if loc == 'en':
@@ -122,6 +143,7 @@ def translate_page(rel, loc, d, page_paths, stats):
         first = s.head.find(['script', 'link', 'style'])
         (first.insert_before(tag) if first else s.head.append(tag))
     add_alternates(s, path)
+    remove_hidden_teaching_links(s)
     out = os.path.join(DIST, f'{loc}.html') if rel == 'index.html' else os.path.join(DIST, loc, rel)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as fh:
@@ -184,6 +206,7 @@ def main():
         src = os.path.join(DIST, rel)
         s = soup(src)
         add_alternates(s, page_url(rel))
+        remove_hidden_teaching_links(s)
         with open(src, 'w', encoding='utf-8') as fh:
             fh.write(str(s))
     sitemap(page_paths)
@@ -198,6 +221,7 @@ def hide():
         s = soup(src)
         for el in s.select('[data-lang-switch], .lang-switch-list, link[rel~=alternate][hreflang]'):
             el.decompose()
+        remove_hidden_teaching_links(s)
         with open(src, 'w', encoding='utf-8') as fh:
             fh.write(str(s))
     with open(os.path.join(DIST, '_routes.json'), 'w') as fh:
