@@ -1539,6 +1539,35 @@ body .au-hero .au-hero-copy {
 }
 .track-card-split .track-cover-empty .track-badge { left: 50%; top: 50%; bottom: auto; width: 6rem; height: 6rem; transform: translate(-50%, -50%); }
 .track-card-split .track-badge img { width: 100%; height: 100%; object-fit: contain; }
+/* These source icons have a baked-in background. Clip only their track badges to the original silhouettes. */
+.track-card-split .track-badge img[src$="/icon-a-less-lonely-life.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M76 333C76 309 98 285 137 274L137 226C137 196 248 199 248 227L248 263H273V229C273 199 385 198 385 229V275C423 286 445 306 446 328L445 348C442 393 369 424 267 425C171 427 84 399 77 363Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-anger-that-doesnt-destroy.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M113 323C113 307 149 291 203 287C175 265 164 224 162 194C161 183 179 172 248 171L250 151L255 143L262 171C319 171 345 179 348 191C379 179 397 195 395 221C393 252 356 257 330 274C326 282 320 286 314 280L305 290C345 288 396 299 397 320L396 366C393 391 336 403 259 404C181 404 121 390 115 365Z M348 208C360 197 386 196 381 222C376 239 359 244 339 253C345 240 347 220 348 208Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-breaking-the-family-pattern.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M77 331C78 312 113 292 155 285L155 204L255 100Q263 94 270 101L358 186Q362 190 362 206L362 281C408 288 443 306 445 333L443 363C438 408 358 437 260 437C159 436 83 408 78 372Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-faith-grace-and-the-kingdom.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M78 349L110 280C115 265 127 259 177 253L178 197Q178 165 184 167C191 168 211 213 224 219C232 214 245 195 249 186C237 179 247 168 254 162Q259 159 268 175C269 179 263 185 262 187C276 209 287 217 291 218C302 219 316 172 326 168Q334 181 331 211L330 252C370 254 389 262 397 279L433 346Q436 351 428 352H396V375C390 404 332 418 256 419C179 419 126 404 117 387L115 352H80Q77 352 78 349Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-how-to-lead-your-home.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M102 368Q102 353 116 343C115 326 126 317 144 312L146 190Q136 195 133 187L130 177Q128 162 136 155L249 75Q254 71 262 76L377 171Q384 178 380 186Q378 193 371 189L366 185L370 309Q388 314 397 325L398 343Q408 348 410 365L410 394C406 424 340 443 256 444C173 444 104 428 102 393Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-rebuilding-trust-after-porn.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M100 256Q100 250 108 247L166 232C171 207 205 191 244 196C246 177 266 173 287 176C327 179 363 197 377 221L430 270Q433 274 432 285L430 324L147 381Q138 383 133 375L105 317Z M178 226C190 209 214 205 241 206L242 219Z M270 196Q310 194 343 217Q314 215 290 212Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+.track-card-split .track-badge img[src$="/icon-staying-free.webp"] {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill-rule='evenodd' d='M65 232Q67 224 78 222L320 180Q324 179 329 183L367 214Q371 216 371 223L370 249Q369 257 350 261L344 285L352 305Q356 312 354 326L310 335Q305 335 299 328L271 299Q267 293 271 281L275 256L158 275L155 309L162 327L163 358Q163 364 156 365L109 372Q104 372 98 367L84 347Q80 343 81 336L85 281L66 255Z M377 211L385 203L384 199C373 190 377 174 392 168C411 159 444 163 451 174Q458 184 447 196L445 203Q459 205 455 216Q459 223 455 229Q460 236 456 243L463 270L458 278Q463 286 462 303C459 320 436 326 409 325C384 324 366 316 366 301V288Q366 278 374 274L386 265L385 253Q373 244 376 233Q371 223 377 211Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
 .track-card-split .track-card-body { padding: 2rem 1.15rem 1.2rem; gap: 0.4rem; }
 .track-card-split .track-cover-empty + .track-card-body { padding-top: 1.1rem; }
 .track-card-split .track-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
