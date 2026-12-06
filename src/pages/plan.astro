@@ -2,7 +2,6 @@
 import Layout from '@layouts/default.astro';
 import MarbleAccent from '@components/course/MarbleAccent.astro';
 import { PHASE_INTRO } from '@data/plan-days';
-import { themeConfig } from '~/theme.config';
 
 const title = 'Your 30-day plan';
 const description = 'A printable copy of the 30-day reset from the free check. Open it from the result page on this device.';
@@ -28,8 +27,8 @@ const description = 'A printable copy of the 30-day reset from the free check. O
       <a class="btn-secondary" href="/check">
         Take the free check
       </a>
-      <a class="btn-secondary" href={themeConfig.communityUrl} target="_blank" rel="noopener noreferrer">
-        Join the community
+      <a class="btn-secondary" href="/teachings">
+        Read the teachings
       </a>
     </div>
   </article>

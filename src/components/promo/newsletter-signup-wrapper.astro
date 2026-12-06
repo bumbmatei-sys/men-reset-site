@@ -11,7 +11,7 @@ const { locale } = Astro.props as Props;
 const t = useTranslations(locale);
 ---
 
-<div id="newsletter-banner" class="text-text dark:text-text-dark border-t border-stone-300 bg-stone-50 dark:border-stone-800 dark:bg-black">
+<div id="newsletter-banner" class="scroll-mt-24 text-text dark:text-text-dark border-t border-stone-300 bg-stone-50 dark:border-stone-800 dark:bg-black">
   <div class="relative container overflow-clip py-8">
     <div class="flex flex-col items-center justify-end gap-6 lg:flex-row xl:gap-8">
       <h3 class="p-0 text-center text-xl font-bold sm:text-2xl">{t('labels.subscribe')}</h3>
