@@ -97,7 +97,7 @@ export const themeConfig: ThemeConfig = {
 
   // promotion settings
   promotions: {
-    newsletterSignup: false,
+    newsletterSignup: 'bottom',
     footerBanner: false,
     navAd: false,
     topBanner: false,

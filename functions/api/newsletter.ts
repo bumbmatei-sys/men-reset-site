@@ -49,7 +49,11 @@ export const onRequestPost: PagesFunction<NewsletterEnv> = async ({ request, env
   }
   if (typeof payload !== 'object' || payload === null) return json({ ok: false, error: 'invalid' }, 400);
 
-  const email = normalizeEmail((payload as Record<string, unknown>).email);
+  const { email: rawEmail, website } = payload as Record<string, unknown>;
+  // Quietly ignore bots which fill the hidden field. No provider or storage call.
+  if (typeof website === 'string' && website.trim()) return json({ ok: true }, 201);
+
+  const email = normalizeEmail(rawEmail);
   if (email === 'invalid' || email === null) return json({ ok: false, error: 'invalid' }, 400);
   if (!env.DB) return json({ ok: false, error: 'unavailable' }, 503);
 
