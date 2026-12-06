@@ -21,7 +21,6 @@ const applyTheme = (theme: UserTheme) => {
   if (EC_THEME_LIGHT !== undefined && EC_THEME_DARK !== undefined) {
     root.setAttribute('data-theme', theme === 'dark' ? EC_THEME_DARK : EC_THEME_LIGHT);
   }
-  root.style.colorScheme = theme;
 };
 
 /**

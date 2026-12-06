@@ -3,7 +3,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    /* The site has its own night mode. Do not auto-darken an explicit day palette. */
+    color-scheme: only light;
   }
 
   html.dark {
